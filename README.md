@@ -1,6 +1,6 @@
-# Functional Lua
+# Functional Lua (for recreational use only)
 
-Purely functional Lua. Why use classes when we have closures?
+Purely functional Lua. Why use classes when you have closures?
 
 # Table of Contents
 
