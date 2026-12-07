@@ -18,7 +18,7 @@ Purely functional Lua. Why use classes when we have closures?
 
 # Lua without Tables
 
-Free yourself from the burden of having to use the `{}` characters when writing Lua code, instead use copious amounts of `:` to implement a routine as a chain of operations
+Free yourself from the burden of having to use the `{}` characters when writing Lua code, instead use copious amounts of `:` to implement a routine as a chain of functors
 
 ```lua
 -- standard Lua
@@ -40,7 +40,7 @@ Array(1, 2, 3, 4):add(1):sum():print()
 
 # Lua without Operators
 
-`+`, `-`, etc. are unnecessary bloat, instead express all unary or binary operations as a chained function
+`+`, `-`, etc. are unnecessary bloat, instead express all unary or binary operations as functions
 
 ```lua
 -- standard Lua
@@ -52,7 +52,7 @@ Scalar(2):sqrt():multiply(Scalar(4):reciprocal()):add(Pi())
 
 # Lua without Type Errors
 
-There is only one data type in functional Lua, if at all possible, it will internally convert values so an operation succeeds
+There is only one data type in functional Lua: function. If at all possible, it will internally convert values so an operation succeeds
 
 ```lua
 Scalar(1):add("2"):print()
@@ -70,15 +70,24 @@ String("foo"):replace(2, 1):as_array():print()
   -- Array("f", 1, "o")
 ```
 
-# Showcase 
+# Showcase
+
+### Solve the Basel Problem
 
 ```lua
--- generate all characters 0-9, A-Z, a-z
+-- sum of 1 / x^2 for x = 1, 1mil
+limit = Series(1, 10e6, 1):apply(|x| -> x:square():reciprocal()):sum():print()
+-- 1.6449339668473
+```
+
+### Concatenate all Characters 0-9, A-Z, a-z
+
+```lua
 valid_characters = Series(48, 57):append(Series(65, 90)):append(Series(97, 122)):from_ascii():concatenate():print()
+-- 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz
 ```
-```
-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz
-```
+
+### Mix Magenta with Black 50:50
 
 ```lua
 -- mix magenta with black 50:50
@@ -87,6 +96,8 @@ dark_magenta = RGBA(1, 0, 1, 1):color_mix(RGBA(0, 0, 0, 1), 0.5):as_hex()
 ```
 #800080
 ```
+
+### Rotate a Vector
 
 ```lua
 -- rotate the vector (0, 1) by 45° in 2d
