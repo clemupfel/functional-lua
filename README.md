@@ -115,7 +115,7 @@ rotated = Vector(0, 1):left_multiply(Matrix(2, 2, Degrees(45):repeat(4))
 
 # FAQs
 
-## FAQ: How do I install this?
+## How do I install this?
 
 Copy the `functiona.lua` file into your project, for example in `dependencies/functional.lua`, then
 
@@ -131,12 +131,12 @@ require("dependencies.functional"):install()
 local vector = Vector(1, 2, 3) -- now in global namespace
 ```
 
-## FAQ: Why would I use this?
+## Why would I use this?
 
 It's moderately funny to convert a 200 line script into an unreadable one-liner that chains 67 functions. 
 Also sometimes people are born functional, they can't help it and we shouldn't encourage Haskell use in cases like that.
 
-## FAQ: Is it fast?
+## Is it fast?
 
 It's like 25% slower than optimally written LuaJIT code, but it's probably faster than your stock metatable-abusing class-based vector library.
 
