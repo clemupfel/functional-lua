@@ -72,6 +72,8 @@ String("foo"):replace(2, 1):as_array():print()
 
 # Showcase
 
+(Ab)Use the full might of [LuaJIT 3.0 aka Mikescript](https://github.com/LuaJIT/LuaJIT/issues/1475), making the use of the `function` keyword no longer necessary.
+
 ### Solve the Basel Problem
 
 ```lua
@@ -108,8 +110,6 @@ rotated = Vector(0, 1):left_multiply(Matrix(2, 2, Degrees(45):repeat(4))
   :apply_at(4, |x| -> x:cos()) -- cos(x)
 ;
 ```
-
-(Ab)Use the full might of [LuaJIT 3.0 aka Mikescript](https://github.com/LuaJIT/LuaJIT/issues/1475), making the use of the `function` keyword no longer necessary.
 
 ---
 
